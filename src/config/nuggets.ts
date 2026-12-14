@@ -8,7 +8,6 @@
  *
  * Used by:
  *   - src/components/nuggets/InfoNugget.tsx (renders one entry by screen id)
- *   - src/components/nuggets/StoryStrip.tsx (the "From README to release" strip)
  *
  * Changes:
  *   2026-12-04: Wording update from review: Food for thought first, Welcome and Photo reworded.
@@ -45,10 +44,6 @@ export interface FullNugget {
 
 export type Nugget = NoteNugget | FullNugget;
 
-export const STORY_TITLE = 'From README to release';
-
-/** Order of the strip at the bottom left. */
-export const NUGGET_ORDER: NuggetId[] = ['welcome', 'explanation', 'image', 'results', 'confirm', 'hood'];
 
 export const SOURCE_LINKS = {
   'AI Act': "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",

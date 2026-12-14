@@ -13,17 +13,15 @@
  *   Tile1Data, Tile3Model (one insert each)
  *
  * Changes:
+ *   2026-12-14: Story strip and its window event removed.
  *   2026-12-04: Food for thought shown first; notes can carry a takeaway and hide the tag pill.
  *   2026-12-03: Initial. Additive only: it reads nothing from, and writes nothing to, app state.
- *   It announces which pop-up is open through a window event so StoryStrip can
- *   highlight the matching step.
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '@/lib/utils';
 import { NUGGETS, SOURCE_LINKS, type NuggetId } from '@/config/nuggets';
 
-export const NUGGET_EVENT = 'info-nugget-open';
 
 const BASE = import.meta.env.BASE_URL;
 const BEAR_IDEA = `${BASE}images/no_background/doctor_bear_idea_no_background.png`;
@@ -81,7 +79,6 @@ export function InfoNugget({ id, className }: { id: NuggetId; className?: string
 
   const close = useCallback(() => {
     setOpen(false);
-    window.dispatchEvent(new CustomEvent(NUGGET_EVENT, { detail: null }));
     btnRef.current?.focus({ preventScroll: true });
   }, []);
 
@@ -162,14 +159,11 @@ export function InfoNugget({ id, className }: { id: NuggetId; className?: string
     };
   }, [open, close, place]);
 
-  // Closing because the page changed under it (button unmounted) must also clear the strip.
-  useEffect(() => () => { window.dispatchEvent(new CustomEvent(NUGGET_EVENT, { detail: null })); }, []);
 
   const toggle = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (open) { close(); return; }
     setOpen(true);
-    window.dispatchEvent(new CustomEvent(NUGGET_EVENT, { detail: id }));
   };
 
   const smallBear = nugget.kind === 'note' ? BEAR_IDEA : id === 'results' ? BEAR_THINK : id === 'confirm' ? BEAR_HANDSTAND : BEAR_IDEA;
