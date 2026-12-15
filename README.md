@@ -1,4 +1,4 @@
-# MDR x AI Act: Testing an AI In Practice
+# Medical AI Dashboard Demonstrator (MDR x AI Act)
 
 An educational demo from the appliedAI Institute for Europe. It classifies a photo of a tattoo (real tattoo, sticker, pen drawing or no tattoo) and walks through what the MDR (Medical Device Regulation) and the EU AI Act ask of a medical AI team: data, testing, human oversight and updates.
 
