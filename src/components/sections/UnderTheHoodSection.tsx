@@ -254,12 +254,12 @@ export function UnderTheHoodSection({ footerInView = false, userName, onCardExpa
               <img
                 src={`${baseURL}images/brand/stmd-foerder.png`}
                 alt="Gefördert durch Bayerisches Staatsministerium für Digitales"
-                className="h-12 w-auto max-w-[80vw] dark:hidden"
+                className="h-14 w-auto max-w-[80vw] dark:hidden"
               />
               <img
                 src={`${baseURL}images/brand/stmd-foerder-white.png`}
                 alt="Gefördert durch Bayerisches Staatsministerium für Digitales"
-                className="hidden h-12 w-auto max-w-[80vw] dark:block"
+                className="hidden h-14 w-auto max-w-[80vw] dark:block"
               />
             </a>
           </div>
