@@ -62,10 +62,12 @@ interface UnderTheHoodSectionProps {
   userImageUrl?: string | null;
   /** Active classification result, gives us the predicted class for the tile. */
   classificationResult?: any;
+  /** True once the footer is in view; the bear's speech bubble then steps aside so it cannot cover the footer logos. */
+  footerInView?: boolean;
 }
 
 
-export function UnderTheHoodSection({ userName, onCardExpandedChange, regState = 'both', appliedProtections = [], onToggleProtection, userImageUrl, classificationResult }: UnderTheHoodSectionProps) {
+export function UnderTheHoodSection({ footerInView = false, userName, onCardExpandedChange, regState = 'both', appliedProtections = [], onToggleProtection, userImageUrl, classificationResult }: UnderTheHoodSectionProps) {
   const [hasExpandedCard, setHasExpandedCard] = useState(false);
 
   // Pre-fetch nearest-neighbour images for all three tiers in parallel. Tier
@@ -174,7 +176,7 @@ export function UnderTheHoodSection({ userName, onCardExpandedChange, regState =
           block is padded right (xl:pl on the container) so cards/text never
           sit under it. Hidden on narrow screens and while a card is expanded.
         */}
-        {!hasExpandedCard && (
+        {!hasExpandedCard && !footerInView && (
           <motion.div
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
@@ -233,42 +235,46 @@ export function UnderTheHoodSection({ userName, onCardExpandedChange, regState =
         style={{ borderTopColor: ACCENT }}
       >
         <div className="container mx-auto px-6 py-6">
-          {/* Three partner logos, evenly spread across the footer (stacked on phones). */}
-          <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-evenly">
+          {/* Three partner logos sized to look balanced, evenly spread across the footer (stacked on phones). */}
+          <div className="flex flex-col items-center gap-6 lg:flex-row lg:justify-evenly">
             <a href="https://appliedai-institute.de" target="_blank" rel="noopener noreferrer" className="shrink-0">
               <img
                 src={`${baseURL}images/brand/appliedai-logo.svg`}
                 alt="appliedAI Institute for Europe gGmbH"
-                className="h-9 w-auto"
+                className="h-16 w-auto"
               />
             </a>
             <img
               src={`${baseURL}images/brand/baiaa-logo-black.svg`}
               alt="Bavarian AI Act Accelerator (Bayerischer KI-Innovationsbeschleuniger)"
-              className="h-10 w-auto shrink-0 opacity-90"
+              className="h-12 w-auto shrink-0"
             />
             {/* Official ministry funding logo, used unchanged (same files as practical-ai-act.eu). */}
             <a href="https://www.stmd.bayern.de/" target="_blank" rel="noopener noreferrer" className="shrink-0">
               <img
                 src={`${baseURL}images/brand/stmd-foerder.png`}
                 alt="Gefördert durch Bayerisches Staatsministerium für Digitales"
-                className="h-12 w-auto max-w-[80vw] dark:hidden"
+                className="h-14 w-auto max-w-[80vw] dark:hidden"
               />
               <img
                 src={`${baseURL}images/brand/stmd-foerder-white.png`}
                 alt="Gefördert durch Bayerisches Staatsministerium für Digitales"
-                className="hidden h-12 w-auto max-w-[80vw] dark:block"
+                className="hidden h-14 w-auto max-w-[80vw] dark:block"
               />
             </a>
           </div>
 
           <div className="mx-auto mt-5 max-w-3xl text-center">
-            <p className="text-[12px] leading-relaxed text-muted-foreground">
-              A two-year project funded by the Bavarian State Ministry of Digital
-              Affairs, led by the{' '}
-              <span className="font-semibold" style={{ color: ACCENT }}>appliedAI Institute for Europe</span>
-              {' '}with LMU, TUM, and TH Nuremberg, supporting SMEs, start-ups, and the
-              public sector in complying with the EU AI Act.
+            <p className="text-[13px] leading-relaxed text-muted-foreground">
+              The{' '}
+              <span className="font-semibold" style={{ color: ACCENT }}>Bavarian AI Act Accelerator</span>
+              {' '}is a two-year project funded by the Bavarian State Ministry of Digital Affairs to
+              support SMEs, start-ups, and the public sector in Bavaria in complying with the EU AI Act.
+              Under the leadership of the appliedAI Institute for Europe and in collaboration with
+              Ludwig Maximilian University, the Technical University of Munich, and the Technical
+              University of Nuremberg, training, resources, and events are being offered. The project
+              objectives include reducing compliance costs, shortening the time to compliance, and
+              strengthening AI innovation.
             </p>
             <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
               The appliedAI Institute for Europe gGmbH is supported by the IPAI Foundation gGmbH.

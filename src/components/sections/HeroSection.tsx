@@ -43,12 +43,12 @@ export function HeroSection({ onGetStarted }: HeroSectionProps) {
               alt="appliedAI Institute for Europe"
               className="h-9 md:h-10 w-auto"
             />
-            <span className="hidden sm:block h-8 w-px" style={{ background: S.divider }} />
+            <span className="hidden md:block h-8 w-px" style={{ background: S.divider }} />
             <span
-              className="hidden sm:block text-lg md:text-2xl font-bold tracking-tight"
+              className="hidden md:block min-w-0 text-sm leading-tight md:text-base lg:text-2xl font-bold tracking-tight"
               style={{ color: S.title, fontFamily: "'Work Sans', sans-serif", letterSpacing: '-0.01em' }}
             >
-              Medical AI Dashboard
+              Medical AI Dashboard Demonstrator
             </span>
           </div>
           <div className="flex items-center gap-3 sm:gap-4">
