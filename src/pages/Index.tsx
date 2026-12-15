@@ -30,6 +30,18 @@ const Index = () => {
   const [currentStep, setCurrentStep] = useState<Step>('hero');
   const [userName, setUserName] = useState('');
   const [hideBear, setHideBear] = useState(false);
+  // The fixed bear would sit on top of the footer logos, so it steps aside once the footer scrolls into view.
+  const [footerInView, setFooterInView] = useState(false);
+  useEffect(() => {
+    const check = () => {
+      const f = document.querySelector('footer');
+      setFooterInView(!!f && f.getBoundingClientRect().top < window.innerHeight - 40);
+    };
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => { window.removeEventListener('scroll', check); window.removeEventListener('resize', check); };
+  }, []);
 
   // Perspective toggle — main view vs PiP shows the opposite
   const [perspective, setPerspective] = useState<Perspective>('doctor');
@@ -249,7 +261,7 @@ const Index = () => {
       )}
 
       {/* Persistent animated bear */}
-      {!hideBear && <PersistentBear currentStep={currentStep} />}
+      {!hideBear && !footerInView && <PersistentBear currentStep={currentStep} />}
 
       {/* Story strip for the (i) info notes (display only) */}
       <StoryStrip currentStep={currentStep} hidden={hideBear} />
