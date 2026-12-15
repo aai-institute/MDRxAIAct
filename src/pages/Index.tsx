@@ -2,7 +2,7 @@
  * Purpose:
  *   Main page orchestrating the 6-step demo flow. Manages scroll tracking,
  *   regulation state, and wires all sections together.
- *   Main view is always Doctor perspective; PiP overlay shows Engineer perspective.
+ *   Main view is always Doctor perspective.
  *
  * Used by:
  *   - App.tsx router
@@ -18,10 +18,8 @@ import { UnderTheHoodSection } from '@/components/sections/UnderTheHoodSection';
 import { PersistentBear } from '@/components/PersistentBear';
 import { allProtections, type RegState } from '@/components/RegulationMenu';
 import { RiskThermometer } from '@/components/RiskThermometer';
-import { PiPWindow } from '@/components/PiPWindow';
 import { selectActiveResult, type AllClassificationResults } from '@/config/huggingface';
 import { FEATURE_FLAGS } from '@/config/features';
-import { StoryStrip } from '@/components/nuggets/StoryStrip';
 
 type Step = 'hero' | 'mdr' | 'name' | 'photo' | 'results' | 'hood';
 export type Perspective = 'doctor' | 'engineer';
@@ -228,31 +226,8 @@ const Index = () => {
         />
       )}
 
-      {/*
-        Picture-in-Picture Window (Engineer View).
-        Two flags can each grant access independently:
-          - PERSPECTIVE_TOGGLE → user has the global Medical/Engineer switch
-          - ENGINEER_VIEW_IN_UTH → engineering view is hardcoded for UTH only
-        Either one will show the PiP overlay inside Under-the-Hood. The PiP
-        shows the opposite of the `perspective` prop, so passing 'doctor'
-        here makes the corner show engineer details, which is what we want
-        for the workshop step.
-      */}
-      {(FEATURE_FLAGS.PERSPECTIVE_TOGGLE || FEATURE_FLAGS.ENGINEER_VIEW_IN_UTH) && showHood && (
-        <PiPWindow
-          perspective={perspective}
-          currentStep={currentStep}
-          classificationResult={classificationResult}
-          appliedProtections={appliedProtections}
-          regState={regState}
-        />
-      )}
-
       {/* Persistent animated bear */}
       {!hideBear && <PersistentBear currentStep={currentStep} />}
-
-      {/* Story strip for the (i) info notes (display only) */}
-      <StoryStrip currentStep={currentStep} hidden={hideBear} />
 
       {/* Hero Section */}
       <HeroSection
