@@ -338,6 +338,7 @@ const Index = () => {
           <UnderTheHoodSection
             userName={userName}
             onCardExpandedChange={setHideBear}
+            footerInView={footerInView}
             vizMode="thermometer"
             regState={regState}
             appliedProtections={appliedProtections}

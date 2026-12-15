@@ -62,10 +62,12 @@ interface UnderTheHoodSectionProps {
   userImageUrl?: string | null;
   /** Active classification result, gives us the predicted class for the tile. */
   classificationResult?: any;
+  /** True once the footer is in view; the bear's speech bubble then steps aside so it cannot cover the footer logos. */
+  footerInView?: boolean;
 }
 
 
-export function UnderTheHoodSection({ userName, onCardExpandedChange, regState = 'both', appliedProtections = [], onToggleProtection, userImageUrl, classificationResult }: UnderTheHoodSectionProps) {
+export function UnderTheHoodSection({ footerInView = false, userName, onCardExpandedChange, regState = 'both', appliedProtections = [], onToggleProtection, userImageUrl, classificationResult }: UnderTheHoodSectionProps) {
   const [hasExpandedCard, setHasExpandedCard] = useState(false);
 
   // Pre-fetch nearest-neighbour images for all three tiers in parallel. Tier
@@ -174,7 +176,7 @@ export function UnderTheHoodSection({ userName, onCardExpandedChange, regState =
           block is padded right (xl:pl on the container) so cards/text never
           sit under it. Hidden on narrow screens and while a card is expanded.
         */}
-        {!hasExpandedCard && (
+        {!hasExpandedCard && !footerInView && (
           <motion.div
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
