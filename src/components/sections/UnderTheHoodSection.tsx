@@ -62,12 +62,10 @@ interface UnderTheHoodSectionProps {
   userImageUrl?: string | null;
   /** Active classification result, gives us the predicted class for the tile. */
   classificationResult?: any;
-  /** True once the footer is in view; the bear's speech bubble then steps aside so it cannot cover the footer logos. */
-  footerInView?: boolean;
 }
 
 
-export function UnderTheHoodSection({ footerInView = false, userName, onCardExpandedChange, regState = 'both', appliedProtections = [], onToggleProtection, userImageUrl, classificationResult }: UnderTheHoodSectionProps) {
+export function UnderTheHoodSection({ userName, onCardExpandedChange, regState = 'both', appliedProtections = [], onToggleProtection, userImageUrl, classificationResult }: UnderTheHoodSectionProps) {
   const [hasExpandedCard, setHasExpandedCard] = useState(false);
 
   // Pre-fetch nearest-neighbour images for all three tiers in parallel. Tier
@@ -176,7 +174,7 @@ export function UnderTheHoodSection({ footerInView = false, userName, onCardExpa
           block is padded right (xl:pl on the container) so cards/text never
           sit under it. Hidden on narrow screens and while a card is expanded.
         */}
-        {!hasExpandedCard && !footerInView && (
+        {!hasExpandedCard && (
           <motion.div
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
@@ -229,9 +227,10 @@ export function UnderTheHoodSection({ footerInView = false, userName, onCardExpa
 
       {/* Full-width site footer, mirroring practical-ai-act.eu: partner logos
           + captions, the funding + IPAI lines, and a legal bar. The accent
-          (top rule, lead name, links) matches the chosen header scheme. */}
+          (top rule, lead name, links) matches the chosen header scheme.
+          The footer sits above the fixed bear (z-80 over his z-70), so he passes behind it instead of covering the logos. */}
       <footer
-        className="relative z-10 mt-12 border-t-4 bg-card/70 backdrop-blur-sm"
+        className="relative z-[80] mt-12 border-t-4 bg-card"
         style={{ borderTopColor: ACCENT }}
       >
         <div className="container mx-auto px-6 py-6">

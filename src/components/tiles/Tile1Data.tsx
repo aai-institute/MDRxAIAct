@@ -246,7 +246,7 @@ export function Tile1Data({
   return (
     <motion.div
       layout
-      className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-slate-950/80 px-4 py-6 backdrop-blur-sm xl:pl-[620px]"
+      className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-slate-950/80 px-4 py-6 backdrop-blur-sm xl:pl-[620px]"
       onClick={() => setState('resting')}
     >
       <motion.div
