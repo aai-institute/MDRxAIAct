@@ -20,6 +20,7 @@ import { allProtections, type RegState } from '@/components/RegulationMenu';
 import { RiskThermometer } from '@/components/RiskThermometer';
 import { selectActiveResult, type AllClassificationResults } from '@/config/huggingface';
 import { FEATURE_FLAGS } from '@/config/features';
+import { LanguageToggle } from '@/components/LanguageToggle';
 
 type Step = 'hero' | 'mdr' | 'name' | 'photo' | 'results' | 'hood';
 export type Perspective = 'doctor' | 'engineer';
@@ -227,6 +228,8 @@ const Index = () => {
 
       {/* Persistent animated bear */}
       {!hideBear && <PersistentBear currentStep={currentStep} />}
+
+      <LanguageToggle />
 
       {/* Hero Section */}
       <HeroSection
